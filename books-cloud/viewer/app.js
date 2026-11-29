@@ -547,7 +547,10 @@ function renderMemoList(){
 }
 
 // ---------- init ----------
-homeBtn.href = "book.html?book=" + bookId;
+const currentBook = (window.BOOKS || []).find((book) => book.id === bookId);
+homeBtn.href = currentBook?.hasText && !currentBook.hasQuiz && !currentBook.hasSummary
+  ? "index.html"
+  : "book.html?book=" + encodeURIComponent(bookId);
 if(NAV.book && NAV.book.title){
   if(bookTitleEl) bookTitleEl.textContent = NAV.book.title;
   document.title = NAV.book.title + "　本文版ビューア";

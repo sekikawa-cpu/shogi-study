@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>書籍管理アプリ</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%93%9A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="quiz-common.css?v=8">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="icon-btn" title="ライブラリへ">📚</a>
+  <div class="book-title"></div>
+</header>
+
+<div class="page-wrap">
+
+  <div class="menu-grid"></div>
+
+  <h2 class="section-title">ダッシュボード</h2>
+  <div class="stat-row" id="statRowAll"></div>
+
+  <div id="dashboardByLevel"></div>
+
+  <p class="chart-legend-note" id="fileNote"></p>
+
+</div>
+
+<script src="quiz-common.js?v=3"></script>
+<script src="books.js?v=15"></script>
+<script src="book-loader.js"></script>
+<script src="book-dashboard.js?v=3"></script>
+<script>
+  const bookId = getBookId();
+  const book = (window.BOOKS || []).find((item) => item.id === bookId);
+  if (book?.hasText && !book.hasQuiz && !book.hasSummary) {
+    document.body.hidden = true;
+    location.replace("text.html?book=" + encodeURIComponent(bookId));
+  } else {
+    const dashboardScripts = (!book || book.hasQuiz) ? ["books/" + bookId + "/quiz-meta.js"] : [];
+    loadScripts(dashboardScripts, () => initBookDashboard(bookId));
+  }
+</script>
+</body>
+</html>
