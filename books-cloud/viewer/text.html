@@ -79,11 +79,15 @@
 <script src="comic-layouts.js?v=1"></script>
 <script src="comic-reading.js?v=2"></script>
 <script src="book-editor.js?v=5"></script>
+<script src="reviewed-text-corrections.js"></script>
 <script src="app.js?v=8"></script>
 <script>
   const bookId = getBookId();
   loadScripts(["books/" + bookId + "/nav.js", "books/" + bookId + "/text-data.js", "books/" + bookId + "/diagram-specs.js"],
-    () => initTextViewer(bookId));
+    () => {
+      window.applyReviewedTextCorrections?.(bookId, window.PAGES, window.NAV);
+      initTextViewer(bookId);
+    });
 </script>
 </body>
 </html>
