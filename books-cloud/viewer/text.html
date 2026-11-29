@@ -80,12 +80,14 @@
 <script src="comic-reading.js?v=2"></script>
 <script src="book-editor.js?v=5"></script>
 <script src="reviewed-text-corrections.js"></script>
+<script src="reader-format.js"></script>
 <script src="app.js?v=8"></script>
 <script>
   const bookId = getBookId();
   loadScripts(["books/" + bookId + "/nav.js", "books/" + bookId + "/text-data.js", "books/" + bookId + "/diagram-specs.js"],
     () => {
       window.applyReviewedTextCorrections?.(bookId, window.PAGES, window.NAV);
+      window.applyReaderFormatting?.(window.PAGES, window.NAV);
       initTextViewer(bookId);
     });
 </script>
